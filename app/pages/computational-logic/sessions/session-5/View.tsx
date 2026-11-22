@@ -318,15 +318,71 @@ repeat:
 
           <section className="session-one-section" aria-labelledby="prolog">
             <SectionHeading number="08" title="Hubungan dengan Prolog" id="prolog" />
-            <p>Prolog adalah bahasa logic programming yang memakai fakta, aturan, dan query.</p>
+            <p>
+              Prolog adalah bahasa <strong>logic programming</strong> yang
+              merepresentasikan pengetahuan dalam tiga bentuk: <strong>fakta</strong>,{" "}
+              <strong>aturan</strong>, dan <strong>query</strong>. Konsep logical
+              consequence dan inference rules yang sudah dibahas sebelumnya
+              diterapkan secara otomatis oleh Prolog.
+            </p>
+
+            <h3>Fakta</h3>
+            <p>
+              Fakta adalah pernyataan yang dianggap benar, ditulis sebagai nama
+              predikat diikuti argumen dan diakhiri titik (<code>.</code>). Contoh{" "}
+              <code>registered(teddy)</code> berarti Teddy terdaftar, sedangkan{" "}
+              <code>no_fine(teddy)</code> berarti Teddy tidak punya denda. Keduanya
+              membentuk <strong>knowledge base</strong> awal.
+            </p>
+
+            <h3>Aturan</h3>
+            <p>
+              Aturan menyatakan kesimpulan yang berlaku jika sejumlah kondisi
+              terpenuhi. Simbol <code>:-</code> dibaca <em>“jika”</em>, dan koma{" "}
+              <code>,</code> dibaca <em>“dan”</em>.
+            </p>
             <CodeBlock>{`registered(teddy).
 no_fine(teddy).
 
 eligible_to_borrow(X) :-
     registered(X),
     no_fine(X).`}</CodeBlock>
+            <p>
+              Aturan di atas dibaca: <em>X berhak meminjam jika X terdaftar dan X
+              tidak punya denda</em>. Variabel <code>X</code> membuat aturan berlaku
+              untuk objek mana pun, bukan hanya Teddy.
+            </p>
+
+            <h3>Query</h3>
+            <p>
+              Query meminta Prolog membuktikan apakah sebuah goal bernilai benar.
+              Query ditulis dengan tanda <code>?-</code>.
+            </p>
             <CodeBlock>{`?- eligible_to_borrow(teddy).
 % true.`}</CodeBlock>
+
+            <h3>Mengapa hasilnya true?</h3>
+            <p>Prolog membuktikan query tersebut langkah demi langkah:</p>
+            <div className="session-one-example">
+              <ol>
+                <li><code>registered(teddy)</code> adalah fakta, jadi bernilai benar.</li>
+                <li><code>no_fine(teddy)</code> adalah fakta, jadi bernilai benar.</li>
+                <li>Aturan <code>eligible_to_borrow(X)</code> mensyaratkan kedua kondisi tersebut.</li>
+                <li>Kedua kondisi terpenuhi, maka <code>eligible_to_borrow(teddy)</code> terbukti.</li>
+              </ol>
+            </div>
+
+            <div className="session-one-callout">
+              <strong>Prolog memakai backward chaining</strong>
+              <p>
+                Untuk membuktikan query, Prolog memakai <strong>unification</strong>{" "}
+                untuk mengikat variabel dengan konstanta, lalu{" "}
+                <strong>backward chaining</strong> (dibahas di bagian 07) untuk
+                membuktikan goal dari kesimpulan menuju premis. Jika suatu premis
+                tidak terbukti, Prolog melakukan <em>backtracking</em> dan mencoba
+                alternatif lain.
+              </p>
+            </div>
           </section>
 
           <section className="session-one-section" aria-labelledby="software-engineering">
