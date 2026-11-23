@@ -24,6 +24,7 @@ import {
   syntacticVsSemantic,
   transitivityProof,
 } from "./data";
+import { WalkthroughSection } from "./WalkthroughSection";
 
 function SectionHeading({ number, title, id }: { number: string; title: string; id: string }) {
   return (
@@ -312,6 +313,13 @@ P → Q`}</CodeBlock>
                 </article>
               ))}
             </div>
+            <h3>Walkthrough interaktif</h3>
+            <p>
+              Jelajahi kedelapan aturan secara interaktif: pilih aturan, lalu
+              ikuti langkah demi langkah bagaimana premis diproses hingga
+              menghasilkan kesimpulan.
+            </p>
+            <WalkthroughSection />
           </section>
 
           <section className="session-one-section" aria-labelledby="subproof">
