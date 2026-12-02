@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import RuntimeHeader from "./components/RuntimeHeader";
 import RuntimeIntro from "./components/RuntimeIntro";
 import RuntimePageFooter from "./components/RuntimePageFooter";
-import RuntimePlayground from "./components/RuntimePlayground"; \
+import RuntimePlayground from "./components/RuntimePlayground";
 
 import useRuntimeJs from "./useRuntimeJs";
 
