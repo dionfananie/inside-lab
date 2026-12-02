@@ -1,8 +1,10 @@
+import { KELAS_NONE } from '../types';
 import type { DashboardSession, RoleFilter, TabId } from '../types';
 
 type FilterPatch = {
   search?: string;
   role?: RoleFilter;
+  kelas?: string;
   sessionId?: string;
   type?: string;
   result?: string;
@@ -13,6 +15,8 @@ type DashboardFiltersProps = {
   tab: TabId;
   search: string;
   role: RoleFilter;
+  kelas: string;
+  classes: string[];
   sessionId: string;
   type: string;
   result: string;
@@ -25,6 +29,8 @@ export default function DashboardFilters({
   tab,
   search,
   role,
+  kelas,
+  classes,
   sessionId,
   type,
   result,
@@ -39,7 +45,7 @@ export default function DashboardFilters({
         <input
           type="search"
           value={search}
-          placeholder="Nama atau email…"
+          placeholder="Nama, email, atau NIM…"
           onChange={(event) => onChange({ search: event.target.value })}
         />
       </label>
@@ -53,6 +59,22 @@ export default function DashboardFilters({
           <option value="learner">Learner</option>
           <option value="admin">Admin</option>
           <option value="all">Semua</option>
+        </select>
+      </label>
+
+      <label className="dashboard-filter">
+        <span>Kelas</span>
+        <select
+          value={kelas}
+          onChange={(event) => onChange({ kelas: event.target.value })}
+        >
+          <option value="">Semua kelas</option>
+          <option value={KELAS_NONE}>Belum memilih kelas</option>
+          {classes.map((name) => (
+            <option key={name} value={name}>
+              {name}
+            </option>
+          ))}
         </select>
       </label>
 

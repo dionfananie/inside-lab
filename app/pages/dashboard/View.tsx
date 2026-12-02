@@ -4,6 +4,7 @@ import type { AnswerDetail, DashboardSession } from './types';
 import { useDashboard } from './useDashboard';
 import AccessState from './components/AccessState';
 import AnswerTable from './components/AnswerTable';
+import ClassManager from './components/ClassManager';
 import DashboardFilters from './components/DashboardFilters';
 import DashboardFooter from './components/DashboardFooter';
 import DashboardHeader from './components/DashboardHeader';
@@ -62,6 +63,8 @@ export default function DashboardPage({ sessions }: DashboardPageProps) {
 
             <Leaderboard users={model.leaderboard} />
 
+            <ClassManager classes={model.classes} onAdd={model.addClass} />
+
             <section className="dashboard-section" aria-label="Data pengguna">
               <div className="dashboard-tabs" role="tablist" aria-label="Jenis data">
                 {TABS.map((tab) => (
@@ -82,6 +85,8 @@ export default function DashboardPage({ sessions }: DashboardPageProps) {
                 tab={model.tab}
                 search={model.search}
                 role={model.role}
+                kelas={model.kelas}
+                classes={model.classes}
                 sessionId={model.sessionId}
                 type={model.type}
                 result={model.result}

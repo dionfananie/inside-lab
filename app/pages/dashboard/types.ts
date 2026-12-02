@@ -52,6 +52,8 @@ export type DashboardUser = {
   email: string;
   name: string | null;
   avatarUrl: string | null;
+  nim: string | null;
+  kelas: string | null;
   isAdmin: boolean;
   createdAt: number;
   updatedAt: number;
@@ -96,6 +98,9 @@ export type AnswerDetail = {
   answerType: 'multiple_choice' | 'essay';
   isCorrect: boolean | null;
 };
+
+// Nilai filter kelas untuk "Belum memilih kelas". Harus sama dengan KELAS_NONE di workers/api/dashboard.ts.
+export const KELAS_NONE = '__none__';
 
 export type TabId = 'users' | 'scores' | 'answers';
 export type RoleFilter = 'learner' | 'admin' | 'all';

@@ -27,6 +27,8 @@ export default function UserTable({ users, onViewScores, onViewAnswers }: UserTa
         <thead>
           <tr>
             <th scope="col">Pengguna</th>
+            <th scope="col">NIM</th>
+            <th scope="col">Kelas</th>
             <th scope="col">Tipe</th>
             <th scope="col">Terdaftar</th>
             <th scope="col">Sesi dilihat</th>
@@ -46,6 +48,8 @@ export default function UserTable({ users, onViewScores, onViewAnswers }: UserTa
                   <a href={`mailto:${user.email}`}>{user.email}</a>
                 </div>
               </td>
+              <td>{user.nim ?? '—'}</td>
+              <td>{user.kelas ?? '—'}</td>
               <td><AccountBadge isAdmin={user.isAdmin} /></td>
               <td>{formatDate(user.createdAt)}</td>
               <td>
