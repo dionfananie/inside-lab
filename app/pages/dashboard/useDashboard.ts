@@ -40,6 +40,8 @@ export function useDashboard() {
   const [tab, setTab] = useState<TabId>('users');
   const [search, setSearch] = useState('');
   const [role, setRole] = useState<RoleFilter>('all');
+  const [kelas, setKelas] = useState('');
+  const [classes, setClasses] = useState<string[]>([]);
   const [sessionId, setSessionId] = useState('');
   const [type, setType] = useState('');
   const [result, setResult] = useState('');
@@ -66,12 +68,14 @@ export function useDashboard() {
     setStatus('loading');
     setError('');
     try {
-      const [summaryData, leaderboardData] = await Promise.all([
+      const [summaryData, leaderboardData, classesData] = await Promise.all([
         fetchJson<DashboardSummary>('/api/dashboard/summary'),
         fetchJson<{ users: LeaderboardUser[] }>('/api/dashboard/leaderboard'),
+        fetchJson<{ classes: string[] }>('/api/classes'),
       ]);
       setSummary(summaryData);
       setLeaderboard(leaderboardData.users);
+      setClasses(classesData.classes);
       setStatus('ready');
     } catch (err) {
       const e = err as HttpError;
@@ -110,6 +114,7 @@ export function useDashboard() {
 
     set('search', search);
     set('role', role);
+    set('kelas', kelas);
     set('page', String(page));
     set('limit', String(limit));
 
@@ -150,7 +155,7 @@ export function useDashboard() {
       });
 
     return () => controller.abort();
-  }, [status, tab, search, role, sessionId, type, result, sort, page, limit]);
+  }, [status, tab, search, role, kelas, sessionId, type, result, sort, page, limit]);
 
   function changeTab(next: TabId): void {
     setTab(next);
@@ -162,6 +167,7 @@ export function useDashboard() {
     patch: Partial<{
       search: string;
       role: RoleFilter;
+      kelas: string;
       sessionId: string;
       type: string;
       result: string;
@@ -170,11 +176,33 @@ export function useDashboard() {
   ): void {
     if ('search' in patch) setSearch(patch.search ?? '');
     if ('role' in patch) setRole(patch.role ?? 'learner');
+    if ('kelas' in patch) setKelas(patch.kelas ?? '');
     if ('sessionId' in patch) setSessionId(patch.sessionId ?? '');
     if ('type' in patch) setType(patch.type ?? '');
     if ('result' in patch) setResult(patch.result ?? '');
     if ('sort' in patch) setSort(patch.sort ?? 'newest');
     setPage(1);
+  }
+
+  // Menambah kelas baru. Mengembalikan pesan error, atau '' kalau berhasil.
+  async function addClass(name: string): Promise<string> {
+    try {
+      const response = await fetch('/api/classes', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name }),
+      });
+      const data = (await response.json().catch(() => ({}))) as {
+        classes?: string[];
+        error?: string;
+      };
+      if (!response.ok || !data.classes) return data.error ?? 'Kelas gagal ditambahkan.';
+      setClasses(data.classes);
+      return '';
+    } catch {
+      return 'Kelas gagal ditambahkan. Periksa koneksi lalu coba lagi.';
+    }
   }
 
   function changePage(next: number): void {
@@ -198,6 +226,9 @@ export function useDashboard() {
     changeTab,
     search,
     role,
+    kelas,
+    classes,
+    addClass,
     sessionId,
     type,
     result,

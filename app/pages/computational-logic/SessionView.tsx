@@ -8,6 +8,9 @@ import SessionFourView from "./sessions/session-4";
 import SessionFiveView from "./sessions/session-5";
 import SessionSixView from "./sessions/session-6";
 import SessionSevenView from "./sessions/session-7";
+import SessionEightView from "./sessions/session-8";
+import SessionNineView from "./sessions/session-9";
+import SessionTenView from "./sessions/session-10";
 
 type SessionViewProps = { sessionId: number };
 
@@ -19,6 +22,9 @@ export default function ComputationalLogicSession({ sessionId }: SessionViewProp
   if (sessionId === 5) return <SessionFiveView />;
   if (sessionId === 6) return <SessionSixView />;
   if (sessionId === 7) return <SessionSevenView />;
+  if (sessionId === 8) return <SessionEightView />;
+  if (sessionId === 9) return <SessionNineView />;
+  if (sessionId === 10) return <SessionTenView />;
 
   const session = logicSessions.find((item) => item.session === sessionId);
   const lesson = sessionLessons[sessionId];

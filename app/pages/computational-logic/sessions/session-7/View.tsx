@@ -546,7 +546,7 @@ Tujuan: T`}</CodeBlock>
 
       <nav className="computational-session-navigation" aria-label="Navigasi sesi">
         <a href="/computational-logic/session/6"><ArrowLeft size={15} /> Sesi sebelumnya</a>
-        <a href="/computational-logic">Selesai <ArrowRight size={15} /></a>
+        <a href="/computational-logic/session/8">Sesi berikutnya <ArrowRight size={15} /></a>
       </nav>
     </main>
   );

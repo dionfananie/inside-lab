@@ -12,9 +12,8 @@ export default function RuntimeJsPage() {
 
   return (
     <main
-      className={`runtime-workspace ${themeName === "Vercel Light" ? "runtime-light" : "dark"}${
-        fullscreen ? " runtime-fullscreen" : ""
-      }`}
+      className={`runtime-workspace ${themeName === "Vercel Light" ? "runtime-light" : "dark"}${fullscreen ? " runtime-fullscreen" : ""
+        }`}
       style={
         {
           "--runtime-editor-bg": theme.background,

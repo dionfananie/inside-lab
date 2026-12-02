@@ -1,4 +1,5 @@
 import { getAdminEmailSet, requireAdmin } from '../lib/admin';
+import { AVAILABLE_SESSION_IDS, isAvailableSessionId } from '../lib/sessions';
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -6,7 +7,7 @@ const json = (data: unknown, status = 200) =>
     headers: { 'content-type': 'application/json' },
   });
 
-const MAX_SESSION_ID = 7;
+const TOTAL_SESSIONS = AVAILABLE_SESSION_IDS.length;
 
 const SCORE_CTES = `
   submission_scores AS (
@@ -77,9 +78,26 @@ function searchFilter(term: string): AdminFilter {
   if (!term) return { clause: '1 = 1', params: [] };
   const like = `%${term}%`;
   return {
-    clause: '(u.name LIKE ? COLLATE NOCASE OR u.email LIKE ? COLLATE NOCASE)',
-    params: [like, like],
+    clause:
+      '(u.name LIKE ? COLLATE NOCASE OR u.email LIKE ? COLLATE NOCASE OR u.nim LIKE ? COLLATE NOCASE)',
+    params: [like, like, like],
   };
+}
+
+// Nilai khusus untuk filter "Belum memilih kelas". Bukan nama kelas yang valid
+// (nama kelas hanya huruf/angka/-/_), jadi tidak bisa bentrok dengan kelas asli.
+const KELAS_NONE = '__none__';
+
+// Filter kelas bukan pencarian teks: kelas dipilih dari dropdown, jadi cocoknya persis
+// (tanpa membedakan huruf besar/kecil), bukan LIKE.
+function kelasFilter(kelas: string): AdminFilter {
+  if (!kelas) return { clause: '1 = 1', params: [] };
+  if (kelas === KELAS_NONE) return { clause: "(u.kelas IS NULL OR u.kelas = '')", params: [] };
+  return { clause: 'u.kelas = ? COLLATE NOCASE', params: [kelas] };
+}
+
+function parseKelas(value: string | null): string {
+  return (value ?? '').trim().slice(0, 40);
 }
 
 function parseSearch(value: string | null): string {
@@ -90,7 +108,7 @@ function parseSearch(value: string | null): string {
 function parseSession(value: string | null): number | null | 'invalid' {
   if (!value || value.trim() === '') return null;
   const n = Number(value);
-  if (!Number.isInteger(n) || n < 1 || n > MAX_SESSION_ID) return 'invalid';
+  if (!isAvailableSessionId(n)) return 'invalid';
   return n;
 }
 
@@ -243,8 +261,7 @@ async function summaryHandler(
   );
   const scoreMap = new Map(scoreBySession.results.map((r) => [r.session_id, r]));
 
-  const bySession = Array.from({ length: MAX_SESSION_ID }, (_, i) => {
-    const id = i + 1;
+  const bySession = AVAILABLE_SESSION_IDS.map((id) => {
     return {
       sessionId: id,
       uniqueViewers: viewsMap.get(id)?.unique_viewers ?? 0,
@@ -341,7 +358,7 @@ async function leaderboardHandler(
     userName: row.name,
     userEmail: row.email,
     sessionsViewed: row.sessions_viewed,
-    totalSessions: MAX_SESSION_ID,
+    totalSessions: TOTAL_SESSIONS,
     totalViews: row.total_views,
     sessionsChecked: row.sessions_checked,
     averageScore: row.average_score,
@@ -359,6 +376,8 @@ type UserRow = {
   email: string;
   name: string | null;
   avatar_url: string | null;
+  nim: string | null;
+  kelas: string | null;
   created_at: number;
   updated_at: number;
   sessions_viewed: number;
@@ -385,12 +404,13 @@ async function usersHandler(
 
   const search = searchFilter(searchTerm);
   const role = roleFilter(admins, roleValue);
+  const kelas = kelasFilter(parseKelas(url.searchParams.get('kelas')));
 
   const countRow = await db
     .prepare(
-      `SELECT COUNT(*) AS total FROM users u WHERE ${search.clause} AND ${role.clause}`,
+      `SELECT COUNT(*) AS total FROM users u WHERE ${search.clause} AND ${role.clause} AND ${kelas.clause}`,
     )
-    .bind(...search.params, ...role.params)
+    .bind(...search.params, ...role.params, ...kelas.params)
     .first<{ total: number }>();
 
   const orderBy =
@@ -424,7 +444,7 @@ async function usersHandler(
          FROM session_scores GROUP BY user_id
        )
        SELECT
-         u.user_id, u.email, u.name, u.avatar_url, u.created_at, u.updated_at,
+         u.user_id, u.email, u.name, u.avatar_url, u.nim, u.kelas, u.created_at, u.updated_at,
          COALESCE(v.sessions_viewed, 0) AS sessions_viewed,
          COALESCE(v.total_views, 0) AS total_views,
          v.last_viewed_at,
@@ -442,12 +462,12 @@ async function usersHandler(
        LEFT JOIN view_stats v ON v.user_id = u.user_id
        LEFT JOIN check_stats c ON c.user_id = u.user_id
        LEFT JOIN score_stats s ON s.user_id = u.user_id
-       WHERE ${search.clause} AND ${role.clause}
+       WHERE ${search.clause} AND ${role.clause} AND ${kelas.clause}
        GROUP BY u.user_id
        ORDER BY ${orderBy}
        LIMIT ? OFFSET ?`,
     )
-    .bind(...search.params, ...role.params, limit, offset)
+    .bind(...search.params, ...role.params, ...kelas.params, limit, offset)
     .all<UserRow & { last_active_at: number | null }>();
 
   const isAdmin = isAdminOf(admins);
@@ -456,6 +476,8 @@ async function usersHandler(
     email: row.email,
     name: row.name,
     avatarUrl: row.avatar_url,
+    nim: row.nim,
+    kelas: row.kelas,
     isAdmin: isAdmin(row.email),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -509,6 +531,7 @@ async function scoresHandler(
 
   const searchF = searchFilter(search);
   const roleF = roleFilter(admins, role);
+  const kelasF = kelasFilter(parseKelas(url.searchParams.get('kelas')));
   const sessionClause = sessionId === null ? '1 = 1' : 'ss.session_id = ?';
   const sessionParams: number[] = sessionId === null ? [] : [sessionId];
 
@@ -518,9 +541,9 @@ async function scoresHandler(
        SELECT COUNT(*) AS total
        FROM session_scores ss
        JOIN users u ON u.user_id = ss.user_id
-       WHERE ${sessionClause} AND ${searchF.clause} AND ${roleF.clause}`,
+       WHERE ${sessionClause} AND ${searchF.clause} AND ${roleF.clause} AND ${kelasF.clause}`,
     )
-    .bind(...sessionParams, ...searchF.params, ...roleF.params)
+    .bind(...sessionParams, ...searchF.params, ...roleF.params, ...kelasF.params)
     .first<{ total: number }>();
 
   const orderBy =
@@ -545,11 +568,11 @@ async function scoresHandler(
          CASE WHEN ss.latest_total > 0 THEN ss.latest_correct * 100.0 / ss.latest_total END AS latest_score
        FROM session_scores ss
        JOIN users u ON u.user_id = ss.user_id
-       WHERE ${sessionClause} AND ${searchF.clause} AND ${roleF.clause}
+       WHERE ${sessionClause} AND ${searchF.clause} AND ${roleF.clause} AND ${kelasF.clause}
        ORDER BY ${orderBy}
        LIMIT ? OFFSET ?`,
     )
-    .bind(...sessionParams, ...searchF.params, ...roleF.params, limit, offset)
+    .bind(...sessionParams, ...searchF.params, ...roleF.params, ...kelasF.params, limit, offset)
     .all<ScoreRow>();
 
   const isAdmin = isAdminOf(admins);
@@ -619,7 +642,11 @@ async function answersHandler(
   conditions.push(roleF.clause);
   params.push(...roleF.params);
 
-  if (type === 'multiple_choice' || type === 'essay') {
+  const kelasF = kelasFilter(parseKelas(url.searchParams.get('kelas')));
+  conditions.push(kelasF.clause);
+  params.push(...kelasF.params);
+
+  if (type ==='multiple_choice' || type === 'essay') {
     conditions.push('csa.answer_type = ?');
     params.push(type);
   }

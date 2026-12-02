@@ -269,6 +269,82 @@
   font-size: 15px;
 }
 
+/* Kelas (admin menambah pilihan kelas) */
+.dashboard-classes {
+  margin: 0 0 34px;
+  padding: 22px;
+  border: 1px solid var(--dash-line);
+  border-radius: 11px;
+  background: var(--dash-paper);
+}
+
+.dashboard-classes-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.dashboard-classes-form .dashboard-filter {
+  flex: 0 1 260px;
+}
+
+.dashboard-classes-submit {
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--dash-green);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.dashboard-classes-submit:hover:not(:disabled) {
+  background: var(--dash-green-bright);
+}
+
+.dashboard-classes-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dashboard-classes-submit:focus-visible {
+  outline: 2px solid var(--dash-green-bright);
+  outline-offset: 2px;
+}
+
+.dashboard-classes-feedback {
+  min-height: 20px;
+  margin: 8px 0 12px;
+  color: var(--dash-green);
+  font-size: 13px;
+}
+
+.dashboard-classes-feedback.is-error {
+  color: #a63a2d;
+}
+
+.dashboard-classes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dashboard-classes-list li {
+  padding: 5px 12px;
+  border: 1px solid #e8ece5;
+  border-radius: 999px;
+  background: #eef3e8;
+  color: var(--dash-green);
+  font: 650 12.5px var(--font-geist-mono), monospace;
+}
+
 /* Section & tabs */
 .dashboard-section {
   margin-top: 8px;

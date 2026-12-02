@@ -1,6 +1,8 @@
 import { authApi } from './api/auth';
 import { checkApi } from './api/check';
+import { classesApi } from './api/classes';
 import { dashboardApi } from './api/dashboard';
+import { profileApi } from './api/profile';
 import { sessionViewsApi } from './api/session-views';
 import { createRequestHandler } from "react-router";
 
@@ -34,6 +36,8 @@ export default {
     if (url.pathname.startsWith('/api/check')) return checkApi(request, env);
     if (url.pathname.startsWith('/api/session-views')) return sessionViewsApi(request, env);
     if (url.pathname.startsWith('/api/dashboard')) return dashboardApi(request, env);
+    if (url.pathname.startsWith('/api/profile')) return profileApi(request, env);
+    if (url.pathname.startsWith('/api/classes')) return classesApi(request, env);
     return requestHandler(request, {
       cloudflare: { env, ctx },
     });

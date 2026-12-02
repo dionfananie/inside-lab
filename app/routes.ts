@@ -9,6 +9,7 @@ export default [
 	route("sitemap.xml", "routes/sitemap-xml.ts"),
 	route("login", "routes/login.tsx"),
 	route("dashboard", "routes/dashboard.tsx"),
+	route("settings", "routes/settings.tsx"),
 	route("computational-logic", "routes/computational-logic.tsx"),
 	route("computational-logic/session/:sessionId", "routes/computational-logic-session.tsx"),
 	route(

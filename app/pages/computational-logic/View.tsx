@@ -73,12 +73,12 @@ export default function ComputationalLogicPage() {
       <section className="computational-section computational-roadmap" aria-labelledby="roadmap-title">
         <div className="computational-section-heading">
           <div className="computational-section-label">03 / ROADMAP</div>
-          <h2 id="roadmap-title">Tujuh sesi untuk membangun cara berpikir logis.</h2>
+          <h2 id="roadmap-title">Dari logika formal sampai penalaran otomatis.</h2>
         </div>
         <div className="computational-session-list">
           {logicSessions.map((session) => (
             <a href={session.href} className="computational-session" key={session.session}>
-              <span className="computational-session-number">0{session.session}</span>
+              <span className="computational-session-number">{String(session.session).padStart(2, "0")}</span>
               <span><strong>{session.topic}</strong><small>{session.target}</small><em>{session.activity}</em></span>
               <span className="computational-session-state"><CheckCircle2 size={14} /> Tersedia</span>
             </a>

@@ -1,14 +1,8 @@
-import { ArrowRight } from "lucide-react";
-
 import AuthControl from "~/components/AuthControl";
 import { InsideLabBrand } from "~/components/inside-lab-brand";
 import { useAuth } from "~/lib/auth";
 
-type HomeHeaderProps = {
-  firstChapterHref: string;
-};
-
-export default function HomeHeader({ firstChapterHref }: HomeHeaderProps) {
+export default function HomeHeader() {
   const { user } = useAuth();
 
   return (
@@ -31,10 +25,7 @@ export default function HomeHeader({ firstChapterHref }: HomeHeaderProps) {
             Dashboard
           </a>
         )}
-        <a className="home-header-cta" href={firstChapterHref}>
-          Mulai belajar <ArrowRight size={15} />
-        </a>
-        <AuthControl showUserName={false} />
+        <AuthControl showUserName={false} variant="menu" />
       </div>
     </header>
   );
