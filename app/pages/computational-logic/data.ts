@@ -61,6 +61,14 @@ export const logicSessions: LogicSession[] = [
     href: "/computational-logic/session/7",
   },
   {
+    session: 8,
+    topic: "Ujian Tengah Semester (UTS)",
+    target: "Menunjukkan pemahaman materi Sesi 1 sampai Sesi 7.",
+    activity: "UTS Time: berdoa sebelum mengerjakan, tenangkan pikiran, dan kerjakan dengan jujur.",
+    status: "ready",
+    href: "/computational-logic/session/8",
+  },
+  {
     session: 9,
     topic: "Resolution dan Unification",
     target: "Menerapkan resolution dan unification sebagai mekanisme penalaran otomatis dalam AI.",

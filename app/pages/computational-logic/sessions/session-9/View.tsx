@@ -572,7 +572,7 @@ Tujuan: buktikan C`}</CodeBlock>
       </div>
 
       <nav className="computational-session-navigation" aria-label="Navigasi sesi">
-        <a href="/computational-logic/session/7"><ArrowLeft size={15} /> Sesi sebelumnya</a>
+        <a href="/computational-logic/session/8"><ArrowLeft size={15} /> Sesi sebelumnya</a>
         <a href="/computational-logic/session/10">Sesi berikutnya <ArrowRight size={15} /></a>
       </nav>
     </main>

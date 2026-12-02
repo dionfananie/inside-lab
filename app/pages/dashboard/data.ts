@@ -37,4 +37,4 @@ export function sessionTopic(
   return sessions.find((s) => s.session === sessionId)?.topic ?? '';
 }
 
-export const TOTAL_SESSIONS = 9;
+export const TOTAL_SESSIONS = 10;
