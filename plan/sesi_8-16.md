@@ -425,6 +425,8 @@ mempertanggungjawabkan solusi penalaran logis yang telah dirancang.
 
 ## Hasil Belajar
 
+
+
 Mahasiswa dapat menjelaskan dan mempertanggungjawabkan rancangan sistem,
 representasi logika, serta proses reasoning yang dibuat.
 
