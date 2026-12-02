@@ -34,7 +34,7 @@ export default function HomePage(props: HomePageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       )}
-      <HomeHeader firstChapterHref={firstChapterHref} />
+      <HomeHeader />
       <HeroSection firstChapterHref={firstChapterHref} />
       <MetricsSection
         chapterCount={chapters.length}

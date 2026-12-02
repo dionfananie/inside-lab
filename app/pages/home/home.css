@@ -166,6 +166,37 @@
   font-family: inherit;
 }
 
+.auth-menu-positioner {
+  z-index: 50;
+}
+
+.auth-menu {
+  min-width: 160px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+
+.auth-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--home-green);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+.auth-menu-item[data-highlighted] {
+  background: #edf3ed;
+}
+
 .auth-user {
   max-width: 160px;
   overflow: hidden;
