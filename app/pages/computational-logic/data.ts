@@ -60,6 +60,23 @@ export const logicSessions: LogicSession[] = [
     status: "ready",
     href: "/computational-logic/session/7",
   },
+  {
+    session: 9,
+    topic: "Resolution dan Unification",
+    target: "Menerapkan resolution dan unification sebagai mekanisme penalaran otomatis dalam AI.",
+    activity: "Logic Puzzle: ubah fakta dan aturan menjadi klausa, buktikan kesimpulan dengan resolution refutation, lalu tentukan MGU.",
+    status: "ready",
+    href: "/computational-logic/session/9",
+    tool: { label: "Buka SAT Solver", href: "/computational-logic/sat-solver" },
+  },
+  {
+    session: 10,
+    topic: "Representasi pengetahuan berbasis logika",
+    target: "Merepresentasikan pengetahuan sebuah domain ke dalam fakta, predikat, relasi, dan aturan logika.",
+    activity: "Build Your Own Knowledge Base: pilih domain perpustakaan, universitas, atau toko online, lalu ubah deskripsi kasus menjadi facts, predicates, dan rules.",
+    status: "ready",
+    href: "/computational-logic/session/10",
+  },
 ];
 
 export function findLogicSession(sessionId: string | undefined) {

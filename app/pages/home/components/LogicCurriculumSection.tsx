@@ -15,7 +15,7 @@ export default function LogicCurriculumSection() {
       <div className="home-logic-session-list">
         {logicSessions.map((session) => (
           <a className="home-logic-session" href={session.href} key={session.session}>
-            <div className="home-logic-session-number">0{session.session}</div>
+            <div className="home-logic-session-number">{String(session.session).padStart(2, "0")}</div>
             <div><h3>{session.topic}</h3><p>{session.activity}</p></div>
             <span className="home-logic-session-status">
               {session.status === "ready" ? "Buka sesi" : <><Clock3 size={13} /> Segera hadir</>}

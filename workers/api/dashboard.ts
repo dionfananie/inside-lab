@@ -1,4 +1,5 @@
 import { getAdminEmailSet, requireAdmin } from '../lib/admin';
+import { AVAILABLE_SESSION_IDS, isAvailableSessionId } from '../lib/sessions';
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -6,7 +7,7 @@ const json = (data: unknown, status = 200) =>
     headers: { 'content-type': 'application/json' },
   });
 
-const MAX_SESSION_ID = 7;
+const TOTAL_SESSIONS = AVAILABLE_SESSION_IDS.length;
 
 const SCORE_CTES = `
   submission_scores AS (
@@ -90,7 +91,7 @@ function parseSearch(value: string | null): string {
 function parseSession(value: string | null): number | null | 'invalid' {
   if (!value || value.trim() === '') return null;
   const n = Number(value);
-  if (!Number.isInteger(n) || n < 1 || n > MAX_SESSION_ID) return 'invalid';
+  if (!isAvailableSessionId(n)) return 'invalid';
   return n;
 }
 
@@ -243,8 +244,7 @@ async function summaryHandler(
   );
   const scoreMap = new Map(scoreBySession.results.map((r) => [r.session_id, r]));
 
-  const bySession = Array.from({ length: MAX_SESSION_ID }, (_, i) => {
-    const id = i + 1;
+  const bySession = AVAILABLE_SESSION_IDS.map((id) => {
     return {
       sessionId: id,
       uniqueViewers: viewsMap.get(id)?.unique_viewers ?? 0,
@@ -341,7 +341,7 @@ async function leaderboardHandler(
     userName: row.name,
     userEmail: row.email,
     sessionsViewed: row.sessions_viewed,
-    totalSessions: MAX_SESSION_ID,
+    totalSessions: TOTAL_SESSIONS,
     totalViews: row.total_views,
     sessionsChecked: row.sessions_checked,
     averageScore: row.average_score,

@@ -1,12 +1,11 @@
 import { getSessionUser } from '../lib/session';
+import { isAvailableSessionId } from '../lib/sessions';
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
     status,
     headers: { 'content-type': 'application/json' },
   });
-
-const MAX_SESSION_ID = 7;
 
 export async function sessionViewsApi(
   request: Request,
@@ -29,12 +28,7 @@ export async function sessionViewsApi(
 
     const payload = body as { sessionId?: unknown } | null;
     const sessionId = payload?.sessionId;
-    if (
-      typeof sessionId !== 'number' ||
-      !Number.isInteger(sessionId) ||
-      sessionId < 1 ||
-      sessionId > MAX_SESSION_ID
-    ) {
+    if (!isAvailableSessionId(sessionId)) {
       return json({ error: 'sessionId tidak valid.' }, 400);
     }
 
