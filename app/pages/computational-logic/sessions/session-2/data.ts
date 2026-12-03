@@ -184,6 +184,13 @@ export const summaryConnectives = [
   ["P ⊕ Q", "Exclusive OR", "XOR", "Tepat satu TRUE"],
 ];
 
+/** Data permainan hubungkan nama dan simbol: diturunkan dari summaryConnectives. */
+export const summaryConnectivePairs = summaryConnectives.map(([symbol, name]) => ({
+  id: name.toLowerCase().replace(/\s+/g, "-"),
+  name,
+  formula: symbol,
+}));
+
 export const translationExamples = [
   {
     title: "Contoh 1: AND",

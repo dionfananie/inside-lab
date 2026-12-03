@@ -104,6 +104,11 @@ export const naturalDeductionRules = [
     form: "P, ¬P ⊢ ⊥",
     explanation: "Dari P dan ¬P, simpulkan kontradiksi.",
   },
+  {
+    name: "Double Negation Elimination (¬¬E)",
+    form: "¬¬P ⊢ P",
+    explanation: "Dari ¬¬P, simpulkan P (aturan khusus logika klasik).",
+  },
 ];
 
 export const ruleSummaryTable = [
@@ -123,6 +128,7 @@ export const ruleSummaryTable = [
     "Asumsikan P dan dapatkan kontradiksi, lalu simpulkan ¬P.",
     "Dari P dan ¬P, simpulkan kontradiksi.",
   ],
+  ["Double Negation (¬¬)", "(Aturan klasik)", "Dari ¬¬P, simpulkan P (¬¬E)."],
 ];
 
 export const implicationIntroExample = [
@@ -153,6 +159,18 @@ export const negationProof = [
   ["5", "¬Q", "→E (2, 3)"],
   ["6", "⊥", "¬E (4, 5)"],
   ["7", "¬P", "¬I (3–6), tutup asumsi"],
+];
+
+// Indentasi memakai non-breaking space agar tingkat subproof tetap terlihat di tabel HTML.
+export const contrapositiveProof = [
+  ["1", "¬Q → ¬P", "Premise"],
+  ["2.1", "  P", "Asumsi sementara (buka subproof 1)"],
+  ["2.2.1", "    ¬Q", "Asumsi sementara (buka subproof 2)"],
+  ["2.2.2", "    ¬P", "→E (1, 2.2.1)"],
+  ["2.2.3", "    ⊥", "¬E (2.1, 2.2.2)"],
+  ["2.3", "  ¬¬Q", "¬I (2.2.1–2.2.3), tutup subproof 2"],
+  ["2.4", "  Q", "¬¬E (2.3)"],
+  ["3", "P → Q", "→I (2.1–2.4), tutup subproof 1"],
 ];
 
 export const predicateRules = [

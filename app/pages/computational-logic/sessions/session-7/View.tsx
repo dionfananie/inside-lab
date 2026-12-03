@@ -4,6 +4,16 @@ import CodeBlock from "../session-1/components/CodeBlock";
 import SessionNavigation from "../session-1/components/SessionNavigation";
 import KnowledgeCheck from "../../check/KnowledgeCheck";
 import { sessionSevenCheck } from "./check";
+import ProofStepper from "./components/ProofStepper";
+import { CONTRAPOSITIVE_LINES, CONTRAPOSITIVE_STEPS } from "./contrapositive-stepper-data";
+import {
+  CONJUNCTION_LINES,
+  CONJUNCTION_STEPS,
+  NEGATION_LINES,
+  NEGATION_STEPS,
+  TRANSITIVITY_LINES,
+  TRANSITIVITY_STEPS,
+} from "./proof-examples-stepper-data";
 import "../session-1/session-1.css";
 import {
   activityProof,
@@ -11,6 +21,7 @@ import {
   commonMistakes,
   comparisonTable,
   conjunctionProof,
+  contrapositiveProof,
   formalProofSteps,
   implicationIntroExample,
   naturalDeductionRules,
@@ -335,6 +346,13 @@ P → Q`}</CodeBlock>
               lalu dari Q dan Q → R diperoleh R. Karena R berhasil dibuktikan dari
               asumsi P, kita simpulkan P → R dan menutup asumsi tersebut.
             </p>
+            <ProofStepper
+              eyebrow="ANIMASI · SUBPROOF"
+              heading="Dari P → Q dan Q → R ⊢ P → R"
+              ariaLabel="Animasi pembuktian transitivity dengan subproof"
+              lines={TRANSITIVITY_LINES}
+              steps={TRANSITIVITY_STEPS}
+            />
             <div className="session-one-callout">
               <strong>Aturan penting</strong>
               <p>
@@ -354,6 +372,13 @@ P → Q`}</CodeBlock>
               headers={["Langkah", "Formula", "Alasan"]}
               rows={conjunctionProof}
             />
+            <ProofStepper
+              eyebrow="ANIMASI · AND INTRODUCTION"
+              heading="Dari P dan Q ⊢ P ∧ Q"
+              ariaLabel="Animasi pembuktian konjungsi"
+              lines={CONJUNCTION_LINES}
+              steps={CONJUNCTION_STEPS}
+            />
             <h3>Membuktikan negasi</h3>
             <p>
               Diketahui <code>P → Q</code> dan <code>P → ¬Q</code>. Buktikan{" "}
@@ -369,6 +394,36 @@ P → Q`}</CodeBlock>
               ¬Q. Kontradiksi ini menunjukkan bahwa asumsi P tidak dapat
               dipertahankan, sehingga ¬P disimpulkan.
             </p>
+            <ProofStepper
+              eyebrow="ANIMASI · NEGATION INTRODUCTION"
+              heading="Dari P → Q dan P → ¬Q ⊢ ¬P"
+              ariaLabel="Animasi pembuktian negasi melalui kontradiksi"
+              lines={NEGATION_LINES}
+              steps={NEGATION_STEPS}
+            />
+            <h3>Membuktikan kontrapositif terbalik (menggunakan ¬¬E)</h3>
+            <p>
+              Diketahui <code>¬Q → ¬P</code>. Buktikan <code>P → Q</code>.
+            </p>
+            <DataTable
+              caption="Pembuktian kontrapositif terbalik dengan double negation elimination"
+              headers={["Langkah", "Formula", "Alasan"]}
+              rows={contrapositiveProof}
+            />
+            <p>
+              Pembuktian ini memakai dua subproof bersarang. Subproof luar
+              mengasumsikan P untuk membentuk implikasi dengan →I. Subproof dalam
+              mengasumsikan ¬Q, lalu menemukan kontradiksi sehingga diperoleh ¬¬Q.
+              Langkah terakhir yang membedakan logika klasik adalah ¬¬E: dari ¬¬Q
+              kita boleh menyimpulkan Q.
+            </p>
+            <ProofStepper
+              eyebrow="ANIMASI · NATURAL DEDUCTION"
+              heading="Dari ¬Q → ¬P ⊢ P → Q"
+              ariaLabel="Animasi pembuktian kontrapositif terbalik dengan ¬¬E"
+              lines={CONTRAPOSITIVE_LINES}
+              steps={CONTRAPOSITIVE_STEPS}
+            />
           </section>
 
           <section className="session-one-section" aria-labelledby="predicate">

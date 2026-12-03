@@ -5,6 +5,7 @@ import SessionNavigation from "../session-1/components/SessionNavigation";
 import TruthTable from "../../components/TruthTable";
 import KnowledgeCheck from "../../check/KnowledgeCheck";
 import { sessionTwoCheck } from "./check";
+import MatchingGame from "../../components/MatchingGame";
 import "../session-1/session-1.css";
 import {
   atomicCompoundTable,
@@ -14,6 +15,7 @@ import {
   propositionExamples,
   sessionTwoObjectives,
   sessionTwoSections,
+  summaryConnectivePairs,
   summaryConnectives,
   translationExamples,
   xorTable,
@@ -228,6 +230,19 @@ const isRoadWet = false;`}</CodeBlock>
           <section className="session-one-section" aria-labelledby="ringkasan-connectives">
             <SectionHeading number="06" title="Ringkasan logical connectives" id="ringkasan-connectives" />
             <DataTable caption="Ringkasan logical connectives" headers={["Simbol", "Nama", "Makna", "TRUE ketika"]} rows={summaryConnectives} />
+            <h3>Permainan: hubungkan nama dan simbol</h3>
+            <p>
+              Seret setiap kartu simbol ke nama logical connective yang tepat. Di
+              HP atau dengan keyboard, klik kartu simbol dulu, lalu klik namanya.
+            </p>
+            <MatchingGame
+              pairs={summaryConnectivePairs}
+              eyebrow="PERMAINAN · LOGICAL CONNECTIVES"
+              heading="Hubungkan nama connective dengan simbolnya"
+              ariaLabel="Permainan menghubungkan logical connectives dengan simbol"
+              itemNoun="connective"
+              cardNoun="simbol"
+            />
           </section>
 
           <section className="session-one-section" aria-labelledby="terjemahan">

@@ -60,6 +60,13 @@ export const logicalLaws = [
   ["Idempotent", "P ∧ P ≡ P"],
 ];
 
+/** Data permainan pasangkan hukum: diturunkan dari tabel logicalLaws. */
+export const logicalLawPairs = logicalLaws.map(([name, formula]) => ({
+  id: name.toLowerCase().replace(/\s+/g, "-"),
+  name,
+  formula,
+}));
+
 export const consequenceProofTable = {
   headers: ["P", "Q", "P → Q", "P", "Seluruh premis TRUE?"],
   rows: [

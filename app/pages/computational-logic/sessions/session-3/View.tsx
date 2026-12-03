@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Lightbulb } from "lucide
 import CodeBlock from "../session-1/components/CodeBlock";
 import SessionNavigation from "../session-1/components/SessionNavigation";
 import TruthTable from "../../components/TruthTable";
+import TruthTableQuiz from "../../components/TruthTableQuiz";
 import KnowledgeCheck from "../../check/KnowledgeCheck";
 import { sessionThreeCheck } from "./check";
 import "../session-1/session-1.css";
@@ -139,11 +140,16 @@ export default function SessionThreeView() {
 
           <section className="session-one-section" aria-labelledby="truth-table-connectives">
             <SectionHeading number="05" title="Truth table untuk logical connectives" id="truth-table-connectives" />
+            <p>
+              Lengkapi setiap truth table: nilai P dan Q sudah diberikan, pilih
+              TRUE atau FALSE pada kolom formula di setiap baris. Jawaban langsung
+              dicek. Jika ragu, tekan Tampilkan jawaban.
+            </p>
             {connectiveTruthTables.map((table) => (
               <div className="session-one-connective" key={table.name}>
                 <h3>{table.name}</h3>
                 <p><code>{table.symbol}</code></p>
-                <TruthTable caption={`Truth table ${table.name}`} headers={table.headers} rows={table.rows} description={table.description} />
+                <TruthTableQuiz caption={`Truth table ${table.name}`} headers={table.headers} rows={table.rows} description={table.description} />
               </div>
             ))}
           </section>

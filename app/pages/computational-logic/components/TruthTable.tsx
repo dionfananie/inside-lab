@@ -24,6 +24,18 @@ function variableCount(headers: string[]): number {
   return headers.filter((header) => VARIABLE_PATTERN.test(header)).length;
 }
 
+export function isVariableHeader(header: string): boolean {
+  return VARIABLE_PATTERN.test(header);
+}
+
+/** Catatan jumlah kombinasi, mis. "2 variabel (P, Q) → 2² = 4 kombinasi." */
+export function combinationNote(headers: string[]): string | null {
+  const count = variableCount(headers);
+  if (count === 0) return null;
+  const variables = headers.filter((header) => VARIABLE_PATTERN.test(header)).join(", ");
+  return `${count} variabel (${variables}) → 2${superscript(count)} = ${2 ** count} kombinasi.`;
+}
+
 type TruthTableProps = {
   caption: string;
   headers: string[];

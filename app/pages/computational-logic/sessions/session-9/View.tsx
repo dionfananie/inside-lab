@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Lightbulb } from "lucide
 import CodeBlock from "../session-1/components/CodeBlock";
 import SessionNavigation from "../session-1/components/SessionNavigation";
 import KnowledgeCheck from "../../check/KnowledgeCheck";
+import ResolutionStepper from "./components/ResolutionStepper";
 import { sessionNineCheck } from "./check";
 import "../session-1/session-1.css";
 import {
@@ -269,6 +270,14 @@ Tujuan: T`}</CodeBlock>
               headers={["Klausa", "Resolvent", "Cara memperoleh"]}
               rows={borrowingRefutation}
             />
+            <h3>Animasi langkah demi langkah</h3>
+            <p>
+              Tekan <strong>Putar</strong> atau pakai tombol Lanjut untuk melihat
+              setiap pasangan complementary dihapus sampai klausa kosong muncul.
+              Saat salah satu tombol animasi difokus, panah kiri/kanan juga
+              bisa dipakai untuk berpindah langkah.
+            </p>
+            <ResolutionStepper />
             <p>
               Klausa kosong muncul, jadi asumsi ¬T bertentangan dengan knowledge
               base. Kesimpulan: <code>T</code> terbukti. Perhatikan bahwa prosesnya

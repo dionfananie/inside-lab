@@ -5,12 +5,14 @@ import SessionNavigation from "../session-1/components/SessionNavigation";
 import TruthTable from "../../components/TruthTable";
 import KnowledgeCheck from "../../check/KnowledgeCheck";
 import { sessionFourCheck } from "./check";
+import MatchingGame from "../../components/MatchingGame";
 import "../session-1/session-1.css";
 import {
   commonMistakes,
   consequenceProofTable,
   equivalenceConsequenceTable,
   equivalenceProofTable,
+  logicalLawPairs,
   logicalLaws,
   notEquivalentTable,
   sessionFourObjectives,
@@ -136,6 +138,20 @@ const resultB = !(p && !q);`}</CodeBlock>
             <SectionHeading number="05" title="Logical laws" id="logical-laws" />
             <p>Hukum-hukum berikut digunakan untuk transformasi formula tanpa mengubah nilai kebenarannya.</p>
             <DataTable caption="Ringkasan logical laws" headers={["Nama hukum", "Formula"]} rows={logicalLaws} />
+            <h3>Permainan: pasangkan hukum dan formulanya</h3>
+            <p>
+              Seret setiap kartu formula ke nama hukum yang tepat. Di HP atau
+              dengan keyboard, klik kartu formula dulu, lalu klik nama hukumnya.
+              Usahakan tanpa kesalahan untuk mendapat tiga bintang.
+            </p>
+            <MatchingGame
+              pairs={logicalLawPairs}
+              eyebrow="PERMAINAN · LOGICAL LAWS"
+              heading="Pasangkan hukum dengan formulanya"
+              ariaLabel="Permainan memasangkan logical laws"
+              itemNoun="hukum"
+              cardNoun="formula"
+            />
             <h3>De Morgan's Laws</h3>
             <div className="session-one-example">
               <p><code>¬(P ∧ Q) ≡ ¬P ∨ ¬Q</code></p>
