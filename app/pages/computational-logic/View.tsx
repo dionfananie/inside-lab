@@ -1,4 +1,5 @@
-import { ArrowRight, BookOpen, CheckCircle2, Cpu, FlaskConical } from "lucide-react";
+import { Fragment } from "react";
+import { ArrowRight, BookOpen, CheckCircle2, Cpu, FlaskConical, Gamepad2 } from "lucide-react";
 
 import { InsideLabBrand } from "~/components/inside-lab-brand";
 import { logicPrinciples, logicSessions } from "./data";
@@ -77,11 +78,24 @@ export default function ComputationalLogicPage() {
         </div>
         <div className="computational-session-list">
           {logicSessions.map((session) => (
-            <a href={session.href} className="computational-session" key={session.session}>
-              <span className="computational-session-number">{String(session.session).padStart(2, "0")}</span>
-              <span><strong>{session.topic}</strong><small>{session.target}</small><em>{session.activity}</em></span>
-              <span className="computational-session-state"><CheckCircle2 size={14} /> Tersedia</span>
-            </a>
+            <Fragment key={session.session}>
+              <a href={session.href} className="computational-session">
+                <span className="computational-session-number">{String(session.session).padStart(2, "0")}</span>
+                <span><strong>{session.topic}</strong><small>{session.target}</small><em>{session.activity}</em></span>
+                <span className="computational-session-state"><CheckCircle2 size={14} /> Tersedia</span>
+              </a>
+              {session.session === 7 && (
+                <a href="/computational-logic/quest-1" className="computational-session">
+                  <span className="computational-session-number">7+</span>
+                  <span>
+                    <strong>Latihan Sesi 1–7: Logic Quest</strong>
+                    <small>Persiapan UTS: 10 soal acak per ronde dari bank 100 soal sesi 1–7.</small>
+                    <em>Game latihan: XP, combo, nyawa, timer, dan soal menyusun urutan bukti.</em>
+                  </span>
+                  <span className="computational-session-state"><Gamepad2 size={14} /> Latihan</span>
+                </a>
+              )}
+            </Fragment>
           ))}
         </div>
       </section>
