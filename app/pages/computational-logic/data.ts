@@ -59,6 +59,7 @@ export const logicSessions: LogicSession[] = [
     activity: "Proof Construction Challenge: susun pembuktian formal untuk studi kasus peminjaman buku dan periksa justifikasi setiap langkah.",
     status: "ready",
     href: "/computational-logic/session/7",
+    tool: { label: "Latihan Sesi 1–7", href: "/computational-logic/quest-1" },
   },
   {
     session: 8,

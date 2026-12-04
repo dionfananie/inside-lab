@@ -28,6 +28,11 @@ export function loader({ request }: Route.LoaderArgs) {
 			priority: "0.8",
 			changefreq: "monthly",
 		},
+		{
+			path: "/computational-logic/quest-1",
+			priority: "0.7",
+			changefreq: "monthly",
+		},
 		...logicSessions.map((session) => ({
 			path: session.href,
 			priority: "0.7",

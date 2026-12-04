@@ -591,6 +591,11 @@ Tujuan: T`}</CodeBlock>
           <div className="session-one-toc-note">
             <strong>Setelah sesi ini</strong>
             <p>
+              Uji pemahaman sesi 1–7 sebelum UTS: 10 soal acak per ronde
+              dari bank 100 soal.
+            </p>
+            <a href="/computational-logic/quest-1">Latihan Sesi 1–7 <ArrowRight size={14} /></a>
+            <p>
               Lanjut ke transformasi bentuk normal, unification, resolution,
               knowledge representation, dan logic programming.
             </p>

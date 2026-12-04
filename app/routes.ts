@@ -21,4 +21,6 @@ export default [
 		"routes/proportional-logic.tsx",
 	),
 	route("computational-logic/sat-solver", "routes/sat-solver.tsx"),
+	route("computational-logic/quest-1", "routes/quest-1.tsx"),
+	route("framer-playground", "routes/framer-playground.tsx"),
 ] satisfies RouteConfig;

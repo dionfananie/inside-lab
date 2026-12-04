@@ -1,6 +1,6 @@
 {
 	"extends": "./tsconfig.json",
-	"include": ["tailwind.config.ts", "vite.config.ts", "react-router.config.ts"],
+	"include": ["tailwind.config.ts", "vite.config.ts", "react-router.config.ts", "scripts/**/*.ts", "app/content-engine/parse.server.ts", "app/content-engine/types.ts", "app/content-engine/widgets.schema.ts"],
 	"compilerOptions": {
 		"composite": true,
 		"strict": true,
